@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme {
+  --color-lemon: #ffea00;
+  --color-lemon-gold: #ffb300;
+  --color-lemon-dark: #1a1a1a;
+  --color-surface: #fdfdfe;
+  --color-muted: #64748b;
+  --color-accent: #ffea00;
+  --color-border: #f1f5f9;
+}
+
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  html, body {
+    @apply bg-surface text-[#1a1a1a] antialiased min-h-screen overflow-x-hidden;
+    font-family: 'Outfit', -apple-system, sans-serif;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(58,100%,94%,1) 0, transparent 40%), 
+      radial-gradient(at 100% 0%, hsla(242,100%,98%,1) 0, transparent 40%),
+      radial-gradient(at 50% 50%, hsla(58,100%,98%,1) 0, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-[#1a1a1a];
+  }
+
+  h1 { @apply text-5xl md:text-7xl lg:text-8xl font-black; }
+  h2 { @apply text-4xl md:text-6xl font-black; }
+  h3 { @apply text-2xl md:text-3xl font-bold; }
+}
+
+@layer components {
+  /* Premium Glassmorphism */
+  .glass {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/40 shadow-xl;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/60 rounded-[3rem] shadow-2xl;
+  }
+
+  /* Bento Grid Utility */
+  .bento-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .bento-item {
+    @apply bg-white rounded-[2.5rem] border border-slate-100 p-10 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all duration-500 overflow-hidden relative;
+  }
+
+  /* SaaS Gradient Typography */
+  .text-glow {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-black via-slate-700 to-black;
+  }
+
+  .text-lemon-glow {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#ffb300] to-[#ffea00];
+  }
+
+  /* Professional Dashboard Shadow */
+  .shadow-soft {
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.06);
+  }
+
+  /* Lemon Accent Line (SaaS variant) */
+  .accent-line-saas {
+    @apply h-1.5 rounded-full bg-gradient-to-r from-accent to-yellow-600 w-16;
+  }
+
+  /* Magnetic Button Base */
+  .btn-saas {
+    @apply relative overflow-hidden px-8 py-4 rounded-full font-black text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 active:scale-95;
+  }
+
+  .btn-saas-primary {
+    @apply bg-black text-white hover:bg-slate-800 shadow-xl hover:shadow-black/20;
+  }
+
+  .btn-saas-lemon {
+    @apply bg-accent text-black hover:bg-[#ffb300] shadow-xl hover:shadow-yellow-400/20;
+  }
+
+  .btn-saas-outline {
+    @apply border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-900;
+  }
+}
+
+/* Custom Selection */
+::selection {
+  @apply bg-accent text-black;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+::-webkit-scrollbar-track {
+  @apply bg-[#f8fafc];
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-[#e2e8f0] rounded-full hover:bg-[#cbd5e1] transition-colors;
+}
+
+#root {
+  @apply min-h-screen flex flex-col;
+}
